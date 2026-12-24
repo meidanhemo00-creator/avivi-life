@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>אביבי מבפנים · תוכנית לחשבון העובדים</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="תוכנית לחשבון העובדים של אביבי: מסר, שם, סדרות תוכן, תבניות סטורי וקצב עבודה.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"TA Modernist";src:url(fonts/telaviv-modernist.woff2) format("woff2");font-weight:200 400;font-display:swap}
+@font-face{font-family:"TA Modernist";src:url(fonts/telaviv-modernist-bold.woff2) format("woff2");font-weight:500 700;font-display:swap}
+:root{
+  --ink:#5C4B3D;--soft:#7B6A5B;--line:#DDD6CF;--paper:#FFFFFF;--beige:#F4F1EC;--beige2:#ECE7E0;--sand:#CAC2BA;--taupe:#96826F;--black:#0D1616;
+  --tile:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Crect width='120' height='120' fill='%23E3D3B5'/%3E%3Ccircle cx='60' cy='60' r='60' fill='%23F6EFE2'/%3E%3Ccircle cx='0' cy='0' r='10' fill='%23fff'/%3E%3Ccircle cx='120' cy='0' r='10' fill='%23fff'/%3E%3Ccircle cx='0' cy='120' r='10' fill='%23fff'/%3E%3Ccircle cx='120' cy='120' r='10' fill='%23fff'/%3E%3C/svg%3E");
+  --hatch:repeating-linear-gradient(135deg,transparent 0 9px,rgba(92,75,61,.10) 9px 10px);
+  --pad:clamp(22px,6vw,96px);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:"TA Modernist",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:clamp(17px,1.25vw,20px);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.num,.big{font-family:"TA Modernist",sans-serif;font-weight:700;line-height:1.05;text-wrap:balance}
+p{text-wrap:pretty}
+a{color:inherit}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+section{padding:clamp(48px,6.5vw,96px) var(--pad);position:relative}
+.wrap{max-width:1240px;margin-inline:auto}
+.beige{background:linear-gradient(135deg,var(--beige),var(--beige2))}
+.fade{background:linear-gradient(135deg,#fff 0%,#fff 55%,#F4F1EC 100%)}
+.eyebrow{display:flex;align-items:center;gap:14px;color:var(--soft);font-size:.82em;letter-spacing:.04em;margin-bottom:clamp(18px,2.4vw,30px)}
+.eyebrow b{font-family:"TA Modernist";font-size:1.05em;color:var(--ink)}
+.eyebrow i{flex:0 0 46px;height:1px;background:var(--ink);opacity:.45}
+h2{font-size:clamp(38px,6.2vw,92px);max-width:16ch}
+.lead{font-size:clamp(19px,1.7vw,26px);color:var(--soft);max-width:34ch;margin-top:clamp(18px,2vw,28px);line-height:1.5}
+.head{display:grid;gap:4px;margin-bottom:clamp(26px,3.4vw,48px)}
+
+/* hero */
+.hero{min-height:min(100svh,760px);padding:0;display:grid;grid-template-columns:1.25fr .75fr;background:linear-gradient(135deg,var(--beige),var(--beige2))}
+.hero .txt{padding:clamp(28px,5vw,72px) var(--pad);display:flex;flex-direction:column;justify-content:space-between;gap:48px}
+.hero .top{display:flex;justify-content:space-between;gap:20px;color:var(--soft);font-size:.82em}
+.hero h1{font-size:clamp(64px,12.5vw,196px);letter-spacing:-.01em;line-height:.92}
+.hero h1 span{display:block}
+.hero .sub{font-size:clamp(20px,2.2vw,34px);color:var(--soft);margin-top:clamp(18px,2.4vw,34px)}
+.hero .bot{display:flex;justify-content:space-between;align-items:end;gap:20px;font-size:.86em;color:var(--soft)}
+.hero .bot a{text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;color:var(--ink)}
+.hero .tiles{background:var(--tile) center/120px;position:relative}
+.hero .tiles::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(234,223,203,0) 60%,rgba(234,223,203,.0))}
+
+/* message */
+.msg .big{font-size:clamp(40px,7.4vw,118px);max-width:14ch}
+.msg .big em{font-style:normal;color:var(--soft)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:clamp(30px,4vw,56px)}
+.facts div{padding:clamp(18px,2.4vw,32px) 0;border-inline-end:1px solid var(--line);padding-inline-end:20px;padding-inline-start:clamp(14px,2vw,28px)}
+.facts div:first-child{padding-inline-start:0}
+.facts div:last-child{border:0}
+.facts .num{font-size:clamp(34px,4.6vw,68px);display:block}
+.facts span{color:var(--soft);font-size:.86em}
+.src{color:var(--soft);font-size:.72em;margin-top:18px}
+
+/* goals */
+.goals{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.6vw,24px)}
+.card{background:linear-gradient(160deg,#fff,#FAF8F5);border:1px solid var(--line);border-radius:6px;padding:clamp(22px,2.6vw,38px);display:flex;flex-direction:column;gap:12px}
+.card .n{font-family:"TA Modernist";color:var(--soft);font-size:.82em}
+.card h3{font-size:clamp(24px,2.5vw,38px)}
+.card p{color:var(--soft)}
+.goals .card{min-height:clamp(170px,16vw,230px);justify-content:space-between}
+
+/* names */
+.names{border-top:1px solid var(--ink)}
+.name{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(14px,3vw,48px);align-items:baseline;padding:clamp(18px,2.4vw,32px) 0;border-bottom:1px solid var(--line)}
+.name .i{font-family:"TA Modernist";color:var(--soft);font-size:.82em;width:2ch}
+.name .h{font-family:"TA Modernist";font-size:clamp(26px,5vw,72px);line-height:1;direction:ltr;text-align:right;unicode-bidi:isolate}
+.name .d{color:var(--soft);max-width:26ch;font-size:.92em}
+.name.pick{background:var(--hatch);margin-inline:calc(var(--pad)*-.35);padding-inline:calc(var(--pad)*.35)}
+.name.pick .d b{color:var(--ink);display:block}
+.note{margin-top:22px;color:var(--soft);font-size:.86em;max-width:60ch}
+
+/* pillars */
+.pill{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,88px);padding:clamp(28px,3.6vw,52px) 0;border-top:1px solid var(--line);align-items:start}
+.pill:first-of-type{border-top:1px solid var(--ink)}
+.pill.wide{grid-template-columns:1fr}
+.pill.wide .what{max-width:none}
+.pill .n{font-family:"TA Modernist";font-size:clamp(64px,10vw,150px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px var(--ink);opacity:.55}
+.pill h3{font-size:clamp(30px,4vw,58px);margin-top:18px}
+.pill .what{color:var(--soft);margin-top:14px;max-width:30ch;font-size:1.05em}
+.ex{display:inline-flex;gap:10px;align-items:center;margin-top:22px;text-decoration:none;font-size:.86em;border:1px solid var(--ink);border-radius:999px;padding:9px 18px;transition:background .25s,color .25s}
+.ex:hover{background:var(--ink);color:#fff}
+.ex::after{content:"↖";font-size:1.1em}
+.exs{display:flex;flex-wrap:wrap;gap:10px}
+
+.chain{display:grid;grid-template-columns:repeat(7,1fr);gap:0;position:relative;counter-reset:c}
+.chain::before{content:"";position:absolute;top:19px;inset-inline:5%;height:1px;background:var(--ink);opacity:.4}
+.chain li{list-style:none;counter-increment:c;display:grid;justify-items:center;gap:12px;text-align:center;font-size:.82em;position:relative}
+.chain li::before{content:counter(c);width:38px;height:38px;border-radius:50%;background:#fff;border:1px solid var(--ink);display:grid;place-items:center;font-family:"TA Modernist";font-size:.9em}
+.chain li:last-child::before{background:var(--ink);color:#fff}
+.hint{color:var(--soft);font-size:.78em;margin-top:22px}
+
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.day{background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px 18px 8px}
+.day h4{font-family:"TA Modernist";font-size:1.05em;padding-bottom:12px;border-bottom:1px solid var(--ink)}
+.day dl{display:grid;grid-template-columns:auto 1fr;gap:0 16px;font-size:.92em}
+.day dt{font-family:"TA Modernist";padding:10px 0;border-bottom:1px solid var(--line);direction:ltr}
+.day dd{padding:10px 0;border-bottom:1px solid var(--line);color:var(--soft)}
+.day dt:last-of-type,.day dd:last-of-type{border:0}
+
+.eps{display:grid;gap:0;border-top:1px solid var(--line)}
+.eps li{list-style:none;display:flex;gap:18px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.eps b{font-family:"TA Modernist";color:var(--soft);font-size:.8em;min-width:5ch}
+.yr{font-family:"TA Modernist";font-size:clamp(84px,13vw,210px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px var(--ink);opacity:.35;direction:ltr;text-align:right;margin-bottom:18px}
+.quote{font-size:clamp(20px,2vw,30px);line-height:1.4;border-inline-start:2px solid var(--ink);padding-inline-start:18px;margin-bottom:22px}
+.quote cite{display:block;font-style:normal;font-size:.6em;color:var(--soft);margin-top:10px}
+
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.tags span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-size:.86em}
+
+/* templates */
+.tpls{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,1.4vw,20px)}
+.tpl{aspect-ratio:4/5;border-radius:6px;padding:clamp(14px,1.5vw,22px);display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--line);position:relative;overflow:hidden;background:#fff}
+.tpl small{font-size:.68em;color:var(--soft);letter-spacing:.06em}
+.tpl b{font-family:"TA Modernist";font-size:clamp(22px,2.4vw,38px);line-height:1}
+.tpl p{font-size:.74em;color:var(--soft);margin-top:8px}
+.tpl.t1{background:var(--tile) center/60px}
+.tpl.t1 div{background:#fff;padding:12px;border-radius:4px}
+.tpl.t2{background:linear-gradient(160deg,var(--beige),var(--sand))}
+.tpl.t3{background:var(--hatch),#fff}
+.tpl.t4{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tpl.t4 small,.tpl.t4 p{color:#E3D3B5}
+.tpl.t5{background:linear-gradient(200deg,#fff,var(--beige2))}
+.tpl .ph{width:44%;aspect-ratio:1;border-radius:50%;border:1px dashed currentColor;opacity:.5;align-self:flex-start}
+.cap{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,1.4vw,20px);margin-top:12px;font-size:.8em;color:var(--soft)}
+
+/* rhythm */
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.week div{border:1px solid var(--line);border-radius:6px;padding:14px 12px;min-height:clamp(96px,9vw,130px);display:flex;flex-direction:column;justify-content:space-between;color:var(--soft);background:rgba(255,255,255,.5)}
+.week div b{font-family:"TA Modernist";font-size:1.3em}
+.week .on{background:#fff;border-color:var(--ink);color:var(--ink)}
+.week .on span{font-size:.84em}
+.two{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(14px,1.6vw,24px);margin-top:clamp(18px,2.4vw,32px)}
+.two ul{padding:0;display:grid;gap:8px;margin-top:6px}
+.two li{list-style:none;color:var(--soft);padding-inline-start:18px;position:relative}
+.two li::before{content:"";position:absolute;inset-inline-start:0;top:.72em;width:8px;height:1px;background:var(--ink)}
+
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--ink)}
+.road div{padding:clamp(22px,3vw,44px) 0;padding-inline-end:clamp(16px,3vw,44px);border-inline-end:1px solid var(--line);padding-inline-start:clamp(16px,3vw,44px)}
+.road div:first-child{padding-inline-start:0}
+.road div:last-child{border:0}
+.road small{color:var(--soft);font-size:.82em}
+.road h3{font-size:clamp(28px,3.4vw,50px);margin:10px 0 14px}
+.road p{color:var(--soft)}
+
+/* refs */
+.refs{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.6vw,24px)}
+.refs .num{font-size:clamp(44px,5.4vw,84px);direction:ltr;text-align:right}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);margin-top:clamp(26px,3.4vw,48px)}
+.rules p{padding:22px 0;padding-inline-end:20px;font-size:.9em;color:var(--soft)}
+.rules b{display:block;color:var(--ink);font-family:"TA Modernist";margin-bottom:4px}
+
+/* end */
+.end{padding:clamp(40px,5vw,72px) var(--pad)}
+.end .box{background:#fff;max-width:880px;margin-inline:auto;padding:clamp(16px,2.4vw,36px);border-radius:6px;text-align:center}
+.end h2{margin-inline:auto;font-size:clamp(40px,6.4vw,96px)}
+.end ol{padding:0;margin:clamp(24px,3vw,40px) auto 0;display:grid;gap:10px;max-width:30ch;text-align:right;counter-reset:s}
+.end li{list-style:none;counter-increment:s;display:flex;gap:14px;align-items:baseline;color:var(--soft)}
+.end li::before{content:counter(s);font-family:"TA Modernist";color:var(--ink)}
+footer{padding:26px var(--pad);display:flex;justify-content:space-between;gap:20px;font-size:.78em;color:var(--soft);background:var(--beige)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .hero .tiles{order:-1;height:28svh;background-size:90px}
+  .hero{min-height:0}
+  .hero .txt{gap:56px;padding-block:28px 32px}
+  .facts{grid-template-columns:1fr 1fr}
+  .facts div{border-bottom:1px solid var(--line);padding-inline-start:0}
+  .facts div:nth-child(2n){border-inline-end:0;padding-inline-start:16px}
+  .goals,.refs,.two{grid-template-columns:1fr}
+  .goals .card{min-height:0}
+  .name{grid-template-columns:auto 1fr;gap:6px 14px}
+  .name .d{grid-column:2;max-width:none}
+  .pill{grid-template-columns:1fr}
+  .chain{grid-template-columns:1fr;gap:0}
+  .chain::before{top:0;bottom:0;inset-inline:auto;inset-inline-start:19px;width:1px;height:auto}
+  .chain li{grid-template-columns:38px 1fr;justify-items:start;text-align:right;align-items:center;gap:16px;padding:8px 0;font-size:1em}
+  .days{grid-template-columns:1fr}
+  .tpls,.cap{grid-template-columns:repeat(2,1fr)}
+  .cap{display:none}
+  .tpl:last-child{grid-column:span 2;aspect-ratio:8/5}
+  .week{grid-template-columns:1fr;gap:8px}
+  .week div{display:none}
+  .week .on{display:flex;flex-direction:row;justify-content:flex-start;align-items:baseline;gap:16px;min-height:0;padding:16px 18px}
+  .week .on b::before{content:"יום "}
+  .week .on span{font-size:1em}
+  .facts div:nth-last-child(-n+2){border-bottom:0}
+  .road{grid-template-columns:1fr}
+  .road div{border-inline-end:0;border-bottom:1px solid var(--line);padding-inline:0}
+  .rules{grid-template-columns:1fr 1fr}
+  footer{flex-direction:column;gap:6px}
+}
+
+/* ---- Avivi brand layer ---- */
+body{font-weight:300}
+h1,h2,h3,.num,.big{font-weight:300;line-height:1.12}
+b,strong{font-weight:500}
+.ltr,.name .h,.refs h3,.eyebrow b{font-family:"Jost","TA Modernist",sans-serif}
+.logo{display:block;height:auto}
+h2{font-size:clamp(34px,5vw,72px);font-weight:200;padding-bottom:.42em;position:relative}
+h2::after{content:"";position:absolute;bottom:0;inset-inline-start:0;width:72px;height:3px;background:var(--taupe)}
+.eyebrow{letter-spacing:.14em}
+.eyebrow b{font-weight:400;letter-spacing:.1em}
+.eyebrow i{background:var(--taupe);opacity:1}
+.hero{background:var(--beige)}
+.hero h1{font-weight:200;font-size:clamp(60px,11vw,170px);line-height:1}
+.hero .panel{background:var(--taupe);color:#fff;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:clamp(28px,5vw,72px)}
+.hero .panel .logo{width:min(62%,300px);margin-block:auto}
+.hero .panel .bar{width:7px;height:clamp(60px,9vw,110px);background:var(--black);align-self:flex-start}
+.hero .panel small{font-family:"Jost";letter-spacing:.32em;font-size:.72em;align-self:flex-end}
+.vbar{display:block;width:7px;height:clamp(56px,7vw,96px);background:var(--taupe);margin-bottom:clamp(20px,2.4vw,32px)}
+.msg .big{font-weight:200;font-size:clamp(36px,6.2vw,96px)}
+.msg .big em{color:var(--taupe)}
+.facts .num{font-weight:200;font-family:"Jost"}
+.card{border-radius:0;background:#fff}
+.card .n{font-weight:500;color:var(--taupe)}
+.card h3,.road h3{font-weight:300}
+.names{border-top-color:var(--taupe)}
+.name .h{font-weight:300;letter-spacing:.02em}
+.name.pick{background:var(--beige)}
+.pill:first-of-type{border-top-color:var(--taupe)}
+.pill .n,.yr{-webkit-text-stroke:0;color:var(--sand);opacity:1;font-weight:200;font-family:"Jost"}
+.ex{border-radius:0;border-color:var(--taupe);font-weight:400}
+.ex:hover{background:var(--taupe)}
+.chain::before{background:var(--taupe);opacity:1}
+.chain li::before{border-color:var(--taupe);font-family:"Jost"}
+.chain li:last-child::before{background:var(--ink);border-color:var(--ink)}
+.day,.tags span,.week div{border-radius:0}
+.day h4{font-weight:500;border-bottom-color:var(--taupe)}
+.day dt{font-family:"Jost";font-weight:400}
+.quote{border-inline-start:7px solid var(--taupe);font-weight:300}
+.tpl{border-radius:0;border:0}
+.tpl b{font-weight:400}
+.tpl.t1{background:var(--sand)}
+.tpl.t1 div{background:none;padding:0}
+.tpl.t1 small,.tpl.t1 p{color:var(--ink)}
+.tpl.t2{background:var(--taupe);color:#fff}
+.tpl.t3{background:#fff;border:1px solid var(--line)}
+.tpl.t4{background:var(--black)}
+.tpl.t4 small,.tpl.t4 p,.tpl.t2 small,.tpl.t2 p,.tpl.t5 small,.tpl.t5 p{color:#E9E3DC}
+.tpl.t5{background:var(--ink);color:#fff}
+.tpl .ph{border-radius:0;width:7px;aspect-ratio:auto;height:26%;border:0;background:currentColor;opacity:1}
+.tpl.t3 .ph{background:var(--taupe)}
+.tpl.t4 .ph{background:var(--taupe)}
+.week .on{border-color:var(--taupe)}
+.week div b{font-weight:300}
+.road{border-top-color:var(--taupe)}
+.refs .num{font-weight:200;color:var(--taupe)}
+.refs h3{font-weight:400;letter-spacing:.04em}
+.rules b{font-weight:500}
+.end{background:var(--black)}
+.end .box{background:none;color:#fff;border-radius:0}
+.end .logo{width:min(46%,220px);margin:0 auto clamp(36px,5vw,64px);color:#fff}
+.end h2{font-weight:200}
+.end h2::after{inset-inline-start:calc(50% - 36px)}
+.end li{color:#D8D0C8}
+.end li::before{color:var(--taupe);font-family:"Jost";font-weight:400}
+footer{background:var(--black);color:#9C948C;border-top:1px solid #263030}
+@media (max-width:900px){
+  .hero .panel{order:-1;flex-direction:row;align-items:center;padding:28px var(--pad)}
+  .hero .panel .logo{width:150px;margin:0}
+  .hero .panel .bar{height:54px;align-self:center}
+  .hero .panel small{display:none}
+  .week .on b::before{content:"יום "}
+}
+
+.bar-sec{background:var(--ink);color:#fff}
+.bar-sec .eyebrow,.bar-sec .lead,.bar-sec .src{color:#D8CFC6}
+.bar-sec .eyebrow b{color:#fff}
+.bar-sec .lead{max-width:44ch}
+.vals{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,.28)}
+.vals div{padding:clamp(22px,2.6vw,38px) 0;padding-inline:clamp(16px,2.4vw,36px);border-inline-end:1px solid rgba(255,255,255,.28)}
+.vals div:first-child{padding-inline-start:0}
+.vals div:last-child{border:0}
+.vals small{font-size:.74em;letter-spacing:.14em;color:var(--sand)}
+.vals h3{font-size:clamp(28px,3.2vw,46px);margin:8px 0 12px}
+.vals p{color:#E9E3DC}
+.exnote{border-inline-start:7px solid var(--taupe);padding:6px 18px 6px 0;padding-inline-start:18px;max-width:52ch;margin-top:clamp(18px,2vw,28px)}
+.exnote b{display:block}
+.yr small{display:block;font-family:"TA Modernist";font-size:clamp(15px,1.2vw,18px);color:var(--soft);letter-spacing:0;line-height:1.4;margin-top:10px;direction:rtl}
+@media (max-width:900px){
+  .vals{grid-template-columns:1fr}
+  .vals div{border-inline-end:0;border-bottom:1px solid rgba(255,255,255,.28);padding-inline:0}
+  .vals div:last-child{border-bottom:0}
+}
+
+.feed-sec{background:var(--sand)}
+.feed-sec .lead,.feed-sec .eyebrow{color:var(--ink)}
+.feed-sec h2::after{background:var(--ink)}
+.ig{background:#fff;max-width:980px;margin-inline:auto;padding:clamp(12px,1.6vw,22px)}
+.ig-head{display:flex;align-items:center;gap:16px;padding:6px 4px clamp(12px,1.6vw,20px)}
+.ig-head .ava{flex:none;width:clamp(52px,5vw,68px);aspect-ratio:1;border-radius:50%;background:var(--black);color:#fff;display:grid;place-items:center}
+.ig-head .ava .logo{width:62%}
+.ig-head div{display:grid;line-height:1.35}
+.ig-head b{font-weight:500;font-size:1.05em;justify-self:start}
+.ig-head span{color:var(--soft);font-size:.86em}
+.ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(3px,.5vw,6px)}
+.ig-grid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+
+.tpls{max-width:980px;margin-inline:auto}
+.tpl{aspect-ratio:9/16}
+.tpl small{font-size:.74em}
+@media (max-width:900px){.tpls{grid-template-columns:repeat(3,1fr)}.tpl:last-child{grid-column:auto;aspect-ratio:9/16}.tpl b{font-size:20px}.tpl p{display:none}}
+
+.tpls{max-width:1100px}
+.tpls figure{margin:0}
+.tpls img{width:100%;aspect-ratio:9/16;display:block;object-fit:cover}
+.tpls figcaption{font-size:.8em;color:var(--soft);margin-top:8px}
+@media (max-width:900px){.tpls{display:flex;overflow-x:auto;gap:10px;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad)}.tpls figure{flex:0 0 46%;scroll-snap-align:start}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="txt">
+    <div class="top"><span>אביבי · חשבון העובדים</span><span>דצמבר 2026</span></div>
+    <div>
+      <h1><span>אביבי</span><span>מבפנים</span></h1>
+      <p class="sub">האנשים שמאחורי אביבי</p>
+    </div>
+    <div class="bot"><span>תוכנית עבודה: מסר, שם, תוכן וקצב</span><a href="#msg">לתוכנית</a></div>
+  </div>
+  <div class="panel"><span class="bar"></span><svg class="logo" role="img" aria-label="Avivi Living Kitchens" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 848.7 275.9" fill="currentColor" fill-rule="evenodd"><path d="M195.75 242.21L191.15 242.21L191.15 275.09L210.43 275.09L210.43 271.00L195.75 271.00L195.75 242.21M222.32 242.21H226.92V275.09H222.32ZM243.36 242.21L238.25 242.21L251.07 275.09L255.34 275.09L268.26 242.21L263.29 242.21L253.39 269.15L253.25 269.15L243.36 242.21M279.59 242.21H284.19V275.09H279.59ZM305.60 242.21L299.61 242.21L299.61 275.09L304.21 275.09L304.21 248.24L304.30 248.24L321.67 275.09L327.48 275.09L327.48 242.21L322.88 242.21L322.88 268.50L322.79 268.50L305.60 242.21M370.90 245.64C369.54 244.34 367.83 243.31 365.77 242.53C363.71 241.76 361.37 241.37 358.74 241.37C356.23 241.37 353.90 241.79 351.77 242.62C349.63 243.46 347.78 244.63 346.22 246.13C344.65 247.63 343.43 249.44 342.55 251.56C341.67 253.69 341.22 256.03 341.22 258.60C341.22 261.14 341.66 263.47 342.53 265.59C343.39 267.71 344.60 269.54 346.15 271.07C347.70 272.61 349.55 273.80 351.70 274.65C353.85 275.50 356.21 275.93 358.78 275.93C361.20 275.93 363.43 275.68 365.47 275.18C367.51 274.69 369.40 273.98 371.14 273.05L371.14 257.11L359.29 257.11L359.29 261.02L366.58 261.02L366.58 270.17C365.62 270.69 364.49 271.10 363.19 271.37C361.89 271.65 360.47 271.79 358.92 271.79C356.97 271.79 355.21 271.45 353.63 270.77C352.05 270.09 350.72 269.15 349.63 267.96C348.55 266.77 347.71 265.37 347.12 263.76C346.53 262.15 346.24 260.43 346.24 258.60C346.24 256.81 346.53 255.11 347.12 253.52C347.71 251.92 348.55 250.52 349.63 249.31C350.72 248.10 352.03 247.15 353.58 246.46C355.13 245.76 356.86 245.41 358.78 245.41C360.67 245.41 362.38 245.74 363.91 246.39C365.45 247.04 366.71 247.90 367.70 248.99L370.90 245.64M410.11 242.21L405.51 242.21L405.51 275.09L410.11 275.09L410.11 258.09L410.20 258.09L425.62 275.09L432.22 275.09L415.26 257.25L431.24 242.21L424.88 242.21L410.20 256.70L410.11 256.70L410.11 242.21M443.55 242.21H448.15V275.09H443.55ZM475.09 246.25L485.63 246.25L485.63 242.21L459.95 242.21L459.95 246.25L470.49 246.25L470.49 275.09L475.09 275.09L475.09 246.25M520.56 267.47C519.57 268.90 518.31 269.98 516.80 270.72C515.28 271.47 513.59 271.84 511.73 271.84C509.85 271.84 508.13 271.50 506.60 270.82C505.07 270.14 503.77 269.20 502.70 268.01C501.63 266.82 500.81 265.41 500.24 263.80C499.67 262.19 499.38 260.46 499.38 258.60C499.38 256.81 499.67 255.11 500.26 253.52C500.85 251.92 501.69 250.52 502.77 249.31C503.85 248.10 505.16 247.15 506.69 246.46C508.23 245.76 509.95 245.41 511.87 245.41C513.58 245.41 515.16 245.77 516.63 246.50C518.10 247.23 519.24 248.15 520.05 249.27L523.67 246.48C523.05 245.64 522.31 244.91 521.44 244.27C520.57 243.64 519.61 243.10 518.56 242.67C517.51 242.24 516.41 241.91 515.26 241.69C514.12 241.48 512.99 241.37 511.87 241.37C509.37 241.37 507.04 241.79 504.91 242.62C502.77 243.46 500.92 244.63 499.36 246.13C497.79 247.63 496.57 249.44 495.69 251.56C494.80 253.69 494.36 256.03 494.36 258.60C494.36 261.14 494.80 263.47 495.66 265.59C496.53 267.71 497.73 269.54 499.26 271.07C500.80 272.61 502.62 273.80 504.74 274.65C506.86 275.50 509.18 275.93 511.69 275.93C514.60 275.93 517.09 275.38 519.17 274.28C521.24 273.18 522.93 271.75 524.23 269.98L520.56 267.47M536.35 275.09L540.95 275.09L540.95 260.04L557.58 260.04L557.58 275.09L562.22 275.09L562.22 242.21L557.58 242.21L557.58 255.95L540.95 255.95L540.95 242.21L536.35 242.21L536.35 275.09M582.24 260.04L597.76 260.04L597.76 256.09L582.24 256.09L582.24 246.25L598.73 246.25L598.73 242.21L577.64 242.21L577.64 275.09L599.43 275.09L599.43 271.00L582.24 271.00L582.24 260.04M618.98 242.21L612.99 242.21L612.99 275.09L617.59 275.09L617.59 248.24L617.68 248.24L635.05 275.09L640.86 275.09L640.86 242.21L636.26 242.21L636.26 268.50L636.17 268.50L618.98 242.21M675.88 245.13C674.86 243.99 673.51 243.07 671.84 242.39C670.17 241.71 668.37 241.37 666.45 241.37C665.09 241.37 663.73 241.55 662.39 241.90C661.04 242.26 659.83 242.83 658.76 243.60C657.70 244.37 656.83 245.35 656.16 246.53C655.50 247.70 655.16 249.11 655.16 250.75C655.16 252.27 655.41 253.54 655.91 254.56C656.40 255.58 657.05 256.44 657.86 257.14C658.66 257.83 659.58 258.41 660.60 258.86C661.62 259.31 662.66 259.69 663.71 260.00C664.76 260.34 665.76 260.67 666.71 260.99C667.65 261.32 668.48 261.71 669.19 262.18C669.90 262.64 670.47 263.21 670.89 263.87C671.31 264.54 671.51 265.37 671.51 266.36C671.51 267.35 671.31 268.19 670.91 268.89C670.51 269.59 669.99 270.17 669.35 270.63C668.72 271.10 668.01 271.44 667.24 271.65C666.47 271.87 665.69 271.98 664.92 271.98C663.40 271.98 661.99 271.62 660.69 270.91C659.39 270.20 658.35 269.27 657.58 268.12L654.00 271.14C655.27 272.72 656.87 273.91 658.81 274.72C660.75 275.52 662.75 275.93 664.83 275.93C666.28 275.93 667.70 275.72 669.08 275.32C670.45 274.92 671.67 274.31 672.72 273.49C673.77 272.67 674.62 271.63 675.25 270.38C675.89 269.12 676.21 267.64 676.21 265.94C676.21 264.30 675.91 262.94 675.32 261.88C674.73 260.81 673.98 259.92 673.05 259.21C672.12 258.49 671.08 257.92 669.94 257.49C668.79 257.05 667.66 256.67 666.54 256.33C665.62 256.02 664.74 255.71 663.92 255.42C663.10 255.13 662.39 254.77 661.78 254.35C661.18 253.93 660.70 253.42 660.34 252.82C659.99 252.22 659.81 251.46 659.81 250.57C659.81 249.64 660.00 248.84 660.39 248.17C660.78 247.51 661.28 246.95 661.90 246.50C662.52 246.05 663.21 245.73 663.97 245.53C664.72 245.33 665.48 245.22 666.22 245.22C667.61 245.22 668.87 245.51 669.98 246.08C671.10 246.66 671.98 247.39 672.63 248.29L675.88 245.13Z"/><path d="M192.22 183.04C212.91 183.05 211.14 183.25 229.87 183.28C231.83 183.28 233.08 181.18 232.10 179.48C200.27 124.14 160.12 55.64 128.86 1.26C128.41 0.48 127.58 0.00 126.67 0.00L118.01 0.00C117.13 0.00 116.32 0.45 115.86 1.19C105.19 18.32 27.92 138.17 1.15 177.46C0.00 179.15 1.20 181.41 3.24 181.42C14.57 181.46 27.59 181.70 35.99 181.71C36.94 181.71 37.81 181.18 38.24 180.34C42.95 171.22 57.98 141.73 61.19 135.45C61.57 134.70 62.29 134.19 63.11 134.08L135.19 124.51C137.03 124.27 137.70 122.17 136.73 120.89C136.30 120.32 135.98 119.67 136.04 118.96L136.09 118.18C136.20 116.73 135.06 115.49 133.61 115.46L72.55 114.32C70.75 114.29 69.55 112.45 70.26 110.79C75.71 98.08 94.69 53.88 101.62 38.56C102.47 36.68 105.09 36.54 106.12 38.33C129.66 79.03 167.43 142.57 190.01 181.78C190.47 182.57 191.31 183.04 192.22 183.04Z"/><path d="M484.03 25.00H519.35V183.03H484.03ZZ"/><path d="M813.39 26.87H848.70V184.90H813.39ZZ"/><path d="M442.00 25.19L403.79 25.19L347.17 148.03L348.07 149.82C324.01 108.52 295.08 65.50 271.78 24.60L230.42 24.60C262.99 81.85 293.57 127.40 325.81 184.06L337.41 184.06C345.43 170.77 442.00 25.19 442.00 25.19Z"/><path d="M771.92 25.19L733.71 25.19L677.09 148.03L677.99 149.82C653.93 108.52 625.00 65.50 601.70 24.60L560.34 24.60C592.92 81.85 623.49 127.40 655.73 184.06L667.33 184.06C675.35 170.77 771.92 25.19 771.92 25.19Z"/></svg><small>LIFE AT AVIVI</small></div>
+</header>
+
+<section class="msg fade" id="msg">
+  <div class="wrap">
+    <div class="eyebrow rv"><b>01</b><i></i><span>המסר</span></div>
+    <span class="vbar rv"></span>
+    <p class="big rv">כל בית שאביבי מעצבת עובר דרך <em>מאות ידיים.</em> הגיע הזמן להכיר אותן.</p>
+    <p class="lead rv">חשבון המותג מדבר אל הלקוחות. החשבון הזה מדבר אל האנשים שבפנים, ואל מי שעוד יצטרף.</p>
+    <div class="facts rv">
+      <div><b class="num ltr">5</b><span>עשורים של נגרות ועיצוב</span></div>
+      <div><b class="num ltr">500</b><span>אנשי מקצוע</span></div>
+      <div><b class="num ltr">13,000</b><span>מטבחים בשנה</span></div>
+      <div><b class="num ltr">2</b><span>מפעלים: בני דרום וכרמיאל</span></div>
+    </div>
+    <p class="src">הנתונים מתוך <a href="https://www.avivi.com/%D7%90%D7%95%D7%93%D7%95%D7%AA/" target="_blank" rel="noopener">עמוד האודות של אביבי</a>.</p>
+  </div>
+</section>
+
+<section class="beige">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow rv"><b>02</b><i></i><span>מטרות</span></div>
+      <h2 class="rv">בשביל מה פותחים חשבון</h2>
+    </div>
+    <div class="goals">
+      <div class="card rv"><span class="n">א</span><div><h3>גאווה ושייכות</h3><p>העובדים רואים את עצמם ואת החברים שלהם, ומשתפים.</p></div></div>
+      <div class="card rv"><span class="n">ב</span><div><h3>גיוס</h3><p>מועמד רואה את המקום ואת האנשים עוד לפני הראיון.</p></div></div>
+      <div class="card rv"><span class="n">ג</span><div><h3>פנים למותג</h3><p>מאחורי השם אביבי יש אנשים, מקצוע וסיפור של חמישה עשורים.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="bar-sec">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow rv"><b>03</b><i></i><span>הרף</span></div>
+      <h2 class="rv">תוכן ברמה של אביבי</h2>
+      <p class="lead rv">חשבון העובדים של מותג עיצוב צריך להיראות כמו המותג. שלושה ערכים של אביבי קובעים איך כל פוסט נראה.</p>
+    </div>
+    <div class="vals">
+      <div class="rv"><small>ערך</small><h3>דיוק ואיכות</h3><p>הכול מצולם במצלמה מקצועית, עם תאורה, סאונד ועריכה מוקפדת. בלי צילומי טלפון.</p></div>
+      <div class="rv"><small>ערך</small><h3>עיצוב</h3><p>כל פריים מסוגנן ונקי, בשפה הוויזואלית של אביבי: הצבעים, הפונט והלוגו.</p></div>
+      <div class="rv"><small>ערך</small><h3>משפחתיות</h3><p>אנשים אמיתיים, בחום ובגובה העיניים. סטייל גבוה, בלי להתנשא.</p></div>
+    </div>
+    <p class="src rv">הערכים נלקחו מעמוד האודות באתר אביבי. נדייק אותם יחד בפגישת האסטרטגיה.</p>
+  </div>
+</section>
+
+<section class="fade">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow rv"><b>04</b><i></i><span>שם החשבון</span></div>
+      <h2 class="rv">חמש הצעות לשם באינסטגרם</h2>
+    </div>
+    <div class="names">
+      <div class="name pick rv"><span class="i">1</span><span class="h">@life.at.avivi</span><span class="d"><b>ההמלצה שלנו</b>המבנה המוכר בעולם לחשבונות עובדים. ברור מהשנייה הראשונה.</span></div>
+      <div class="name rv"><span class="i">2</span><span class="h">@avivi.people</span><span class="d">אנשי אביבי. קצר, חם, קל לזכור.</span></div>
+      <div class="name rv"><span class="i">3</span><span class="h">@inside.avivi</span><span class="d">אביבי מבפנים. מבט אל מאחורי הקלעים.</span></div>
+      <div class="name rv"><span class="i">4</span><span class="h">@team.avivi</span><span class="d">נבחרת אביבי. צוות אחד, מהמפעל ועד בית הלקוח.</span></div>
+      <div class="name rv"><span class="i">5</span><span class="h">@beit.avivi</span><span class="d">בית אביבי. אביבי מעצבת בתים, והיא גם בית לעובדים.</span></div>
+    </div>
+    <p class="note rv">שם התצוגה בעברית יהיה "אביבי מבפנים" בכל אחת מהאפשרויות. זמינות השמות תיבדק לפני הפתיחה. כיום קיים חשבון ריק בשם <span class="ltr">@avivi.life.people</span>, ואפשר לשנות את שמו במקום לפתוח חדש.</p>
+  </div>
+</section>
+
+<section class="beige" id="content">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow rv"><b>05</b><i></i><span>התוכן</span></div>
+      <h2 class="rv">חמש סדרות קבועות</h2>
+      <p class="lead rv">סדרה קבועה בונה הרגל צפייה, ומקלה על הצילום.</p>
+      <p class="exnote rv"><b>הקישורים הם דוגמאות לרעיון בלבד.</b>הביצוע שלנו יהיה מהיר וקצבי יותר, כדי שלא ישעמם לרגע, מותאם למסרים של אביבי, ומצולם ברמה גבוהה בהרבה.</p>
+    </div>
+
+    <article class="pill">
+      <div class="rv"><div class="n">1</div><h3>מההזמנה עד הבית</h3><p class="what">כל פרק מחלקה אחת, לפי הדרך שעוברת כל הזמנה עד בית הלקוח.</p>
+        <a class="ex" href="https://www.instagram.com/reel/DgqpA1DMpV2/" target="_blank" rel="noopener">דוגמה: Blew Cabinetry</a></div>
+      <div class="rv">
+        <ol class="chain"><li>אולם תצוגה</li><li>תכנון</li><li>הזמנות</li><li>ייצור</li><li>בקרת איכות</li><li>הפצה</li><li>התקנה</li></ol>
+        <p class="hint">רשימת המחלקות להמחשה. נעדכן אותה לפי המבנה אצלכם.</p>
+      </div>
+    </article>
+
+    <article class="pill wide">
+      <div class="rv"><div class="n">2</div><h3>יום בחיים</h3><p class="what">שלושה עובדים, אותו יום, שלושה עולמות שונים לגמרי.</p>
+        <a class="ex" href="https://www.instagram.com/reel/Df9sRZkoj4S/" target="_blank" rel="noopener">דוגמה: יום בחיים של עובדת</a></div>
+      <div class="rv">
+        <div class="days">
+          <div class="day"><h4>מעצבת באולם תצוגה</h4><dl><dt>07:00</dt><dd>מורידה את הילדים בגן</dd><dt>09:30</dt><dd>פגישה ראשונה עם זוג צעיר</dd><dt>16:30</dt><dd>שרטוט אחרון להיום</dd></dl></div>
+          <div class="day"><h4>נהג הפצה</h4><dl><dt>07:00</dt><dd>מעמיס משלוח במחסן</dd><dt>09:30</dt><dd>על הכביש צפונה</dd><dt>16:30</dt><dd>המשלוח אצל הלקוח</dd></dl></div>
+          <div class="day"><h4>מפעיל קו ייצור</h4><dl><dt>07:00</dt><dd>מדליק את הקו</dd><dt>09:30</dt><dd>הלוח הראשון יוצא מהמכונה</dd><dt>16:30</dt><dd>בדיקה אחרונה לפני אריזה</dd></dl></div>
+        </div>
+        <p class="hint">התפקידים והשעות להמחשה. את המשתתפים נבחר יחד.</p>
+      </div>
+    </article>
+
+    <article class="pill">
+      <div class="rv"><div class="n">3</div><h3>יצחק</h3><p class="what">המייסד מספר בגוף ראשון איך נגר צעיר בנה את חברת המטבחים הגדולה בישראל.</p>
+        <a class="ex" href="https://www.instagram.com/reel/DdOaOk5tYlL/" target="_blank" rel="noopener">דוגמה: המייסד יורד לרצפת הייצור</a></div>
+      <div class="rv">
+        <div class="yr">13<small>בגיל 13 בנה יצחק אביבי את המטבח הראשון שלו.</small></div>
+        <blockquote class="quote">״כדי להמשיך לגדול ולצמוח, צריך תמיד לזכור מאיפה הגעת.״<cite>יצחק אביבי, מייסד ויו״ר הקבוצה, מתוך <a href="https://www.avivi.com/%D7%90%D7%95%D7%93%D7%95%D7%AA/" target="_blank" rel="noopener">עמוד האודות</a></cite></blockquote>
+        <ul class="eps"><li><b>פרק 1</b>המטבח הראשון, בגיל 13</li><li><b>פרק 2</b>השנים בנגרייה</li><li><b>פרק 3</b>מקימים את אביבי, 1995</li><li><b>פרק 4</b>מנגרייה משפחתית ל-<span class="ltr">Living Kitchens</span></li></ul>
+      </div>
+    </article>
+
+    <article class="pill">
+      <div class="rv"><div class="n">4</div><h3>הכירו את המחלקה</h3><p class="what">פוסט לכל מחלקה: מי האנשים, מה הם עושים, ומה לא היה קורה בלעדיהם.</p>
+        <a class="ex" href="https://www.instagram.com/reel/DgxbcLUzuqu/" target="_blank" rel="noopener">דוגמה: Atlas Metal</a></div>
+      <div class="rv">
+        <div class="tags"><span>תמונה קבוצתית</span><span>שלוש עובדות על המחלקה</span><span>שאלה אחת לכל חבר צוות</span><span>גיבור החודש</span></div>
+        <p class="hint">״גיבור החודש״: פוסט בסגנון פוסטר לעובדת או עובד שעשו משהו יוצא דופן, בבחירת המנהלים.</p>
+      </div>
+    </article>
+
+    <article class="pill">
+      <div class="rv"><div class="n">5</div><h3>רגעים וטרנדים</h3><p class="what">האפי האוור, ימי הולדת, אירועי חברה, וטרנד אחד בחודש שמתאים לנו.</p></div>
+      <div class="rv">
+        <div class="exs">
+          <a class="ex" href="https://www.instagram.com/reel/Dgt5YlZxWG0/" target="_blank" rel="noopener">רגעים במשרד</a>
+          <a class="ex" href="https://www.instagram.com/reel/DAJObm3OMKC/" target="_blank" rel="noopener">הצעירים כותבים את התסריט</a>
+          <a class="ex" href="https://www.instagram.com/reel/DdAPUankRcH/" target="_blank" rel="noopener">כשהמנהל נכנס</a>
+          <a class="ex" href="https://www.instagram.com/reel/DYmV23ih6A6/" target="_blank" rel="noopener">ברור ש...</a>
+          <a class="ex" href="https://www.instagram.com/reel/DakyDcFD6Ki/" target="_blank" rel="noopener">לוחצים יד למי ש...</a>
+        </div>
+        <p class="hint">הקישורים מדגימים את הרעיון, לא את רמת הביצוע.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="fade">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow rv"><b>06</b><i></i><span>תבניות</span></div>
+      <h2 class="rv">תבניות לסטורי, עיצוב לפוסטים</h2>
+      <p class="lead rv">לעדכונים שוטפים נכין תבניות סטורי. משאבי אנוש ממלאים טקסט ותמונה, והסטורי מוכן.</p>
+      <p class="exnote rv"><b>את הפוסטים בפיד נעצב כל אחד מחדש.</b>פיד שבנוי מתבנית אחת שחוזרת נראה כמו לוח מודעות, והעין מפסיקה לעצור עליו. כשכל פוסט נראה קצת אחרת, יש סיבה להמשיך לגלול. האחידות תגיע מהצבעים, מהפונט ומסגנון הצילום, לא ממסגרת קבועה.</p>
+    </div>
+    <div class="tpls rv">
+      <figure><img src="feed/out/story-1.jpg" alt="תבנית סטורי: דרושים" loading="lazy"><figcaption>דרושים</figcaption></figure>
+      <figure><img src="feed/out/story-2.jpg" alt="תבנית סטורי: האפי האוור" loading="lazy"><figcaption>האפי האוור</figcaption></figure>
+      <figure><img src="feed/out/story-3.jpg" alt="תבנית סטורי: פנים חדשות" loading="lazy"><figcaption>חדש אצלנו</figcaption></figure>
+      <figure><img src="feed/out/story-4.jpg" alt="תבנית סטורי: יום הולדת" loading="lazy"><figcaption>יום הולדת</figcaption></figure>
+      <figure><img src="feed/out/story-5.jpg" alt="תבנית סטורי: ותק" loading="lazy"><figcaption>ותק</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="feed-sec">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow rv"><b>07</b><i></i><span>הפיד</span></div>
+      <h2 class="rv">כך זה ייראה</h2>
+      <p class="lead rv">שישה פוסטים לדוגמה. התמונות להמחשה בלבד, בפיד האמיתי יופיעו העובדים של אביבי.</p>
+    </div>
+    <div class="ig rv">
+      <div class="ig-head">
+        <span class="ava"><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 848.7 275.9" fill="currentColor" fill-rule="evenodd"><path d="M195.75 242.21L191.15 242.21L191.15 275.09L210.43 275.09L210.43 271.00L195.75 271.00L195.75 242.21M222.32 242.21H226.92V275.09H222.32ZM243.36 242.21L238.25 242.21L251.07 275.09L255.34 275.09L268.26 242.21L263.29 242.21L253.39 269.15L253.25 269.15L243.36 242.21M279.59 242.21H284.19V275.09H279.59ZM305.60 242.21L299.61 242.21L299.61 275.09L304.21 275.09L304.21 248.24L304.30 248.24L321.67 275.09L327.48 275.09L327.48 242.21L322.88 242.21L322.88 268.50L322.79 268.50L305.60 242.21M370.90 245.64C369.54 244.34 367.83 243.31 365.77 242.53C363.71 241.76 361.37 241.37 358.74 241.37C356.23 241.37 353.90 241.79 351.77 242.62C349.63 243.46 347.78 244.63 346.22 246.13C344.65 247.63 343.43 249.44 342.55 251.56C341.67 253.69 341.22 256.03 341.22 258.60C341.22 261.14 341.66 263.47 342.53 265.59C343.39 267.71 344.60 269.54 346.15 271.07C347.70 272.61 349.55 273.80 351.70 274.65C353.85 275.50 356.21 275.93 358.78 275.93C361.20 275.93 363.43 275.68 365.47 275.18C367.51 274.69 369.40 273.98 371.14 273.05L371.14 257.11L359.29 257.11L359.29 261.02L366.58 261.02L366.58 270.17C365.62 270.69 364.49 271.10 363.19 271.37C361.89 271.65 360.47 271.79 358.92 271.79C356.97 271.79 355.21 271.45 353.63 270.77C352.05 270.09 350.72 269.15 349.63 267.96C348.55 266.77 347.71 265.37 347.12 263.76C346.53 262.15 346.24 260.43 346.24 258.60C346.24 256.81 346.53 255.11 347.12 253.52C347.71 251.92 348.55 250.52 349.63 249.31C350.72 248.10 352.03 247.15 353.58 246.46C355.13 245.76 356.86 245.41 358.78 245.41C360.67 245.41 362.38 245.74 363.91 246.39C365.45 247.04 366.71 247.90 367.70 248.99L370.90 245.64M410.11 242.21L405.51 242.21L405.51 275.09L410.11 275.09L410.11 258.09L410.20 258.09L425.62 275.09L432.22 275.09L415.26 257.25L431.24 242.21L424.88 242.21L410.20 256.70L410.11 256.70L410.11 242.21M443.55 242.21H448.15V275.09H443.55ZM475.09 246.25L485.63 246.25L485.63 242.21L459.95 242.21L459.95 246.25L470.49 246.25L470.49 275.09L475.09 275.09L475.09 246.25M520.56 267.47C519.57 268.90 518.31 269.98 516.80 270.72C515.28 271.47 513.59 271.84 511.73 271.84C509.85 271.84 508.13 271.50 506.60 270.82C505.07 270.14 503.77 269.20 502.70 268.01C501.63 266.82 500.81 265.41 500.24 263.80C499.67 262.19 499.38 260.46 499.38 258.60C499.38 256.81 499.67 255.11 500.26 253.52C500.85 251.92 501.69 250.52 502.77 249.31C503.85 248.10 505.16 247.15 506.69 246.46C508.23 245.76 509.95 245.41 511.87 245.41C513.58 245.41 515.16 245.77 516.63 246.50C518.10 247.23 519.24 248.15 520.05 249.27L523.67 246.48C523.05 245.64 522.31 244.91 521.44 244.27C520.57 243.64 519.61 243.10 518.56 242.67C517.51 242.24 516.41 241.91 515.26 241.69C514.12 241.48 512.99 241.37 511.87 241.37C509.37 241.37 507.04 241.79 504.91 242.62C502.77 243.46 500.92 244.63 499.36 246.13C497.79 247.63 496.57 249.44 495.69 251.56C494.80 253.69 494.36 256.03 494.36 258.60C494.36 261.14 494.80 263.47 495.66 265.59C496.53 267.71 497.73 269.54 499.26 271.07C500.80 272.61 502.62 273.80 504.74 274.65C506.86 275.50 509.18 275.93 511.69 275.93C514.60 275.93 517.09 275.38 519.17 274.28C521.24 273.18 522.93 271.75 524.23 269.98L520.56 267.47M536.35 275.09L540.95 275.09L540.95 260.04L557.58 260.04L557.58 275.09L562.22 275.09L562.22 242.21L557.58 242.21L557.58 255.95L540.95 255.95L540.95 242.21L536.35 242.21L536.35 275.09M582.24 260.04L597.76 260.04L597.76 256.09L582.24 256.09L582.24 246.25L598.73 246.25L598.73 242.21L577.64 242.21L577.64 275.09L599.43 275.09L599.43 271.00L582.24 271.00L582.24 260.04M618.98 242.21L612.99 242.21L612.99 275.09L617.59 275.09L617.59 248.24L617.68 248.24L635.05 275.09L640.86 275.09L640.86 242.21L636.26 242.21L636.26 268.50L636.17 268.50L618.98 242.21M675.88 245.13C674.86 243.99 673.51 243.07 671.84 242.39C670.17 241.71 668.37 241.37 666.45 241.37C665.09 241.37 663.73 241.55 662.39 241.90C661.04 242.26 659.83 242.83 658.76 243.60C657.70 244.37 656.83 245.35 656.16 246.53C655.50 247.70 655.16 249.11 655.16 250.75C655.16 252.27 655.41 253.54 655.91 254.56C656.40 255.58 657.05 256.44 657.86 257.14C658.66 257.83 659.58 258.41 660.60 258.86C661.62 259.31 662.66 259.69 663.71 260.00C664.76 260.34 665.76 260.67 666.71 260.99C667.65 261.32 668.48 261.71 669.19 262.18C669.90 262.64 670.47 263.21 670.89 263.87C671.31 264.54 671.51 265.37 671.51 266.36C671.51 267.35 671.31 268.19 670.91 268.89C670.51 269.59 669.99 270.17 669.35 270.63C668.72 271.10 668.01 271.44 667.24 271.65C666.47 271.87 665.69 271.98 664.92 271.98C663.40 271.98 661.99 271.62 660.69 270.91C659.39 270.20 658.35 269.27 657.58 268.12L654.00 271.14C655.27 272.72 656.87 273.91 658.81 274.72C660.75 275.52 662.75 275.93 664.83 275.93C666.28 275.93 667.70 275.72 669.08 275.32C670.45 274.92 671.67 274.31 672.72 273.49C673.77 272.67 674.62 271.63 675.25 270.38C675.89 269.12 676.21 267.64 676.21 265.94C676.21 264.30 675.91 262.94 675.32 261.88C674.73 260.81 673.98 259.92 673.05 259.21C672.12 258.49 671.08 257.92 669.94 257.49C668.79 257.05 667.66 256.67 666.54 256.33C665.62 256.02 664.74 255.71 663.92 255.42C663.10 255.13 662.39 254.77 661.78 254.35C661.18 253.93 660.70 253.42 660.34 252.82C659.99 252.22 659.81 251.46 659.81 250.57C659.81 249.64 660.00 248.84 660.39 248.17C660.78 247.51 661.28 246.95 661.90 246.50C662.52 246.05 663.21 245.73 663.97 245.53C664.72 245.33 665.48 245.22 666.22 245.22C667.61 245.22 668.87 245.51 669.98 246.08C671.10 246.66 671.98 247.39 672.63 248.29L675.88 245.13Z"/><path d="M192.22 183.04C212.91 183.05 211.14 183.25 229.87 183.28C231.83 183.28 233.08 181.18 232.10 179.48C200.27 124.14 160.12 55.64 128.86 1.26C128.41 0.48 127.58 0.00 126.67 0.00L118.01 0.00C117.13 0.00 116.32 0.45 115.86 1.19C105.19 18.32 27.92 138.17 1.15 177.46C0.00 179.15 1.20 181.41 3.24 181.42C14.57 181.46 27.59 181.70 35.99 181.71C36.94 181.71 37.81 181.18 38.24 180.34C42.95 171.22 57.98 141.73 61.19 135.45C61.57 134.70 62.29 134.19 63.11 134.08L135.19 124.51C137.03 124.27 137.70 122.17 136.73 120.89C136.30 120.32 135.98 119.67 136.04 118.96L136.09 118.18C136.20 116.73 135.06 115.49 133.61 115.46L72.55 114.32C70.75 114.29 69.55 112.45 70.26 110.79C75.71 98.08 94.69 53.88 101.62 38.56C102.47 36.68 105.09 36.54 106.12 38.33C129.66 79.03 167.43 142.57 190.01 181.78C190.47 182.57 191.31 183.04 192.22 183.04Z"/><path d="M484.03 25.00H519.35V183.03H484.03ZZ"/><path d="M813.39 26.87H848.70V184.90H813.39ZZ"/><path d="M442.00 25.19L403.79 25.19L347.17 148.03L348.07 149.82C324.01 108.52 295.08 65.50 271.78 24.60L230.42 24.60C262.99 81.85 293.57 127.40 325.81 184.06L337.41 184.06C345.43 170.77 442.00 25.19 442.00 25.19Z"/><path d="M771.92 25.19L733.71 25.19L677.09 148.03L677.99 149.82C653.93 108.52 625.00 65.50 601.70 24.60L560.34 24.60C592.92 81.85 623.49 127.40 655.73 184.06L667.33 184.06C675.35 170.77 771.92 25.19 771.92 25.19Z"/></svg></span>
+        <div><b class="ltr">life.at.avivi</b><span>אביבי מבפנים · האנשים שמאחורי אביבי</span></div>
+      </div>
+      <div class="ig-grid">
+        <img src="feed/out/post-1.jpg" alt="פוסט לדוגמה: גיבורת החודש" loading="lazy">
+        <img src="feed/out/post-2.jpg" alt="פוסט לדוגמה: יצחק, פרק 1" loading="lazy">
+        <img src="feed/out/post-3.jpg" alt="פוסט לדוגמה: הכירו את המחלקה" loading="lazy">
+        <img src="feed/out/post-4.jpg" alt="פוסט לדוגמה: דרושים" loading="lazy">
+        <img src="feed/out/post-5.jpg" alt="פוסט לדוגמה: יום בחיים" loading="lazy">
+        <img src="feed/out/post-6.jpg" alt="פוסט לדוגמה: מההזמנה עד הבית" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="beige">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow rv"><b>08</b><i></i><span>קצב ושיטה</span></div>
+      <h2 class="rv" style="max-width:none">שלושה פוסטים בשבוע,<br>יום צילום אחד בחודש</h2>
+      <p class="lead rv">הכול מתוכנן מראש. בתחילת כל חודש תקבלו לוח תוכן לאישור, ובו מה מצלמים ביום הצילום ומה עולה בכל שבוע.</p>
+    </div>
+    <div class="week rv">
+      <div class="on"><b>א</b><span>פרק מסדרה</span></div>
+      <div><b>ב</b></div>
+      <div class="on"><b>ג</b><span>הכירו את המחלקה</span></div>
+      <div><b>ד</b></div>
+      <div class="on"><b>ה</b><span>רגע מהשבוע</span></div>
+      <div><b>ו</b></div>
+      <div><b>ש</b></div>
+    </div>
+    <div class="two">
+      <div class="card rv"><h3>מה אנחנו עושים</h3><ul><li>יום צילום ארוך אחד בחודש, במפעל ובאולמות</li><li>ביקור קצר באירוע החברה של אותו חודש</li><li>לוח תוכן חודשי, מאושר מראש</li><li>תסריט, עריכה, עיצוב וכיתוב</li><li>כל פוסט עולה רק אחרי אישור שלכם</li></ul></div>
+      <div class="card rv"><h3>מה נדרש מכם</h3><ul><li>איש קשר אחד במשאבי אנוש</li><li>לוח האירועים החודשי</li><li>עובדים שרוצים להשתתף, ואישור צילום חתום</li><li>שעה של יצחק אביבי פעם בחודש</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="fade">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow rv"><b>09</b><i></i><span>לוח זמנים</span></div>
+      <h2 class="rv">שלושת החודשים הראשונים</h2>
+    </div>
+    <div class="road">
+      <div class="rv"><small>חודש 1</small><h3>יסודות</h3><p>בחירת שם ופתיחת העמוד. עיצוב תבניות הסטורי. סיור במפעל ובחירת המשתתפים.</p></div>
+      <div class="rv"><small>חודש 2</small><h3>השקה</h3><p>יום הצילום הראשון. העמוד עולה לאוויר עם סדרת יצחק ועם ״מההזמנה עד הבית״.</p></div>
+      <div class="rv"><small>חודש 3</small><h3>קצב מלא</h3><p>שלושה פוסטים בשבוע. ״יום בחיים״ יוצא לדרך. בדיקה ראשונה של התוצאות.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="beige">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow rv"><b>10</b><i></i><span>השראה</span></div>
+      <h2 class="rv">חברות שעשו את זה</h2>
+      <p class="lead rv">שלושתן לא חברות הייטק. העובדים הם הכוכבים.</p>
+    </div>
+    <div class="refs">
+      <a class="card rv" href="https://www.marketingweek.com/currys-social-media-success/" target="_blank" rel="noopener" style="text-decoration:none"><div class="num">10M+</div><div><h3>Currys</h3><p>רשת אלקטרוניקה בבריטניה. מערכונים של עובדי החנויות. לייקים בטיקטוק.</p></div></a>
+      <a class="card rv" href="https://www.tiktok.com/@mohawkchevrolet" target="_blank" rel="noopener" style="text-decoration:none"><div class="num">10M+</div><div><h3>Mohawk Chevrolet</h3><p>סוכנות רכב בארה״ב. סדרה בסגנון The Office עם עובדי הסוכנות. צפיות.</p></div></a>
+      <a class="card rv" href="https://www.tiktok.com/@clancysautobody" target="_blank" rel="noopener" style="text-decoration:none"><div class="num">8M+</div><div><h3>Clancy's Auto Body</h3><p>מוסך פחחות בפלורידה. המנהל והעובדים הם הדמויות. לייקים.</p></div></a>
+    </div>
+    <p class="src">הנתונים לפי כתבות, נכון למועד פרסומן.</p>
+    <div class="rules">
+      <p class="rv"><b>בהתנדבות</b>משתתף רק מי שרוצה, באישור חתום.</p>
+      <p class="rv"><b>בכבוד</b>הומור שלא בא על חשבון עובד או לקוח.</p>
+      <p class="rv"><b>בפרטיות</b>בלי פרטי לקוחות ובלי מידע עסקי.</p>
+      <p class="rv"><b>בבטיחות</b>צילום במפעל לפי הנהלים.</p>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="box rv">
+    <svg class="logo" role="img" aria-label="Avivi Living Kitchens" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 848.7 275.9" fill="currentColor" fill-rule="evenodd"><path d="M195.75 242.21L191.15 242.21L191.15 275.09L210.43 275.09L210.43 271.00L195.75 271.00L195.75 242.21M222.32 242.21H226.92V275.09H222.32ZM243.36 242.21L238.25 242.21L251.07 275.09L255.34 275.09L268.26 242.21L263.29 242.21L253.39 269.15L253.25 269.15L243.36 242.21M279.59 242.21H284.19V275.09H279.59ZM305.60 242.21L299.61 242.21L299.61 275.09L304.21 275.09L304.21 248.24L304.30 248.24L321.67 275.09L327.48 275.09L327.48 242.21L322.88 242.21L322.88 268.50L322.79 268.50L305.60 242.21M370.90 245.64C369.54 244.34 367.83 243.31 365.77 242.53C363.71 241.76 361.37 241.37 358.74 241.37C356.23 241.37 353.90 241.79 351.77 242.62C349.63 243.46 347.78 244.63 346.22 246.13C344.65 247.63 343.43 249.44 342.55 251.56C341.67 253.69 341.22 256.03 341.22 258.60C341.22 261.14 341.66 263.47 342.53 265.59C343.39 267.71 344.60 269.54 346.15 271.07C347.70 272.61 349.55 273.80 351.70 274.65C353.85 275.50 356.21 275.93 358.78 275.93C361.20 275.93 363.43 275.68 365.47 275.18C367.51 274.69 369.40 273.98 371.14 273.05L371.14 257.11L359.29 257.11L359.29 261.02L366.58 261.02L366.58 270.17C365.62 270.69 364.49 271.10 363.19 271.37C361.89 271.65 360.47 271.79 358.92 271.79C356.97 271.79 355.21 271.45 353.63 270.77C352.05 270.09 350.72 269.15 349.63 267.96C348.55 266.77 347.71 265.37 347.12 263.76C346.53 262.15 346.24 260.43 346.24 258.60C346.24 256.81 346.53 255.11 347.12 253.52C347.71 251.92 348.55 250.52 349.63 249.31C350.72 248.10 352.03 247.15 353.58 246.46C355.13 245.76 356.86 245.41 358.78 245.41C360.67 245.41 362.38 245.74 363.91 246.39C365.45 247.04 366.71 247.90 367.70 248.99L370.90 245.64M410.11 242.21L405.51 242.21L405.51 275.09L410.11 275.09L410.11 258.09L410.20 258.09L425.62 275.09L432.22 275.09L415.26 257.25L431.24 242.21L424.88 242.21L410.20 256.70L410.11 256.70L410.11 242.21M443.55 242.21H448.15V275.09H443.55ZM475.09 246.25L485.63 246.25L485.63 242.21L459.95 242.21L459.95 246.25L470.49 246.25L470.49 275.09L475.09 275.09L475.09 246.25M520.56 267.47C519.57 268.90 518.31 269.98 516.80 270.72C515.28 271.47 513.59 271.84 511.73 271.84C509.85 271.84 508.13 271.50 506.60 270.82C505.07 270.14 503.77 269.20 502.70 268.01C501.63 266.82 500.81 265.41 500.24 263.80C499.67 262.19 499.38 260.46 499.38 258.60C499.38 256.81 499.67 255.11 500.26 253.52C500.85 251.92 501.69 250.52 502.77 249.31C503.85 248.10 505.16 247.15 506.69 246.46C508.23 245.76 509.95 245.41 511.87 245.41C513.58 245.41 515.16 245.77 516.63 246.50C518.10 247.23 519.24 248.15 520.05 249.27L523.67 246.48C523.05 245.64 522.31 244.91 521.44 244.27C520.57 243.64 519.61 243.10 518.56 242.67C517.51 242.24 516.41 241.91 515.26 241.69C514.12 241.48 512.99 241.37 511.87 241.37C509.37 241.37 507.04 241.79 504.91 242.62C502.77 243.46 500.92 244.63 499.36 246.13C497.79 247.63 496.57 249.44 495.69 251.56C494.80 253.69 494.36 256.03 494.36 258.60C494.36 261.14 494.80 263.47 495.66 265.59C496.53 267.71 497.73 269.54 499.26 271.07C500.80 272.61 502.62 273.80 504.74 274.65C506.86 275.50 509.18 275.93 511.69 275.93C514.60 275.93 517.09 275.38 519.17 274.28C521.24 273.18 522.93 271.75 524.23 269.98L520.56 267.47M536.35 275.09L540.95 275.09L540.95 260.04L557.58 260.04L557.58 275.09L562.22 275.09L562.22 242.21L557.58 242.21L557.58 255.95L540.95 255.95L540.95 242.21L536.35 242.21L536.35 275.09M582.24 260.04L597.76 260.04L597.76 256.09L582.24 256.09L582.24 246.25L598.73 246.25L598.73 242.21L577.64 242.21L577.64 275.09L599.43 275.09L599.43 271.00L582.24 271.00L582.24 260.04M618.98 242.21L612.99 242.21L612.99 275.09L617.59 275.09L617.59 248.24L617.68 248.24L635.05 275.09L640.86 275.09L640.86 242.21L636.26 242.21L636.26 268.50L636.17 268.50L618.98 242.21M675.88 245.13C674.86 243.99 673.51 243.07 671.84 242.39C670.17 241.71 668.37 241.37 666.45 241.37C665.09 241.37 663.73 241.55 662.39 241.90C661.04 242.26 659.83 242.83 658.76 243.60C657.70 244.37 656.83 245.35 656.16 246.53C655.50 247.70 655.16 249.11 655.16 250.75C655.16 252.27 655.41 253.54 655.91 254.56C656.40 255.58 657.05 256.44 657.86 257.14C658.66 257.83 659.58 258.41 660.60 258.86C661.62 259.31 662.66 259.69 663.71 260.00C664.76 260.34 665.76 260.67 666.71 260.99C667.65 261.32 668.48 261.71 669.19 262.18C669.90 262.64 670.47 263.21 670.89 263.87C671.31 264.54 671.51 265.37 671.51 266.36C671.51 267.35 671.31 268.19 670.91 268.89C670.51 269.59 669.99 270.17 669.35 270.63C668.72 271.10 668.01 271.44 667.24 271.65C666.47 271.87 665.69 271.98 664.92 271.98C663.40 271.98 661.99 271.62 660.69 270.91C659.39 270.20 658.35 269.27 657.58 268.12L654.00 271.14C655.27 272.72 656.87 273.91 658.81 274.72C660.75 275.52 662.75 275.93 664.83 275.93C666.28 275.93 667.70 275.72 669.08 275.32C670.45 274.92 671.67 274.31 672.72 273.49C673.77 272.67 674.62 271.63 675.25 270.38C675.89 269.12 676.21 267.64 676.21 265.94C676.21 264.30 675.91 262.94 675.32 261.88C674.73 260.81 673.98 259.92 673.05 259.21C672.12 258.49 671.08 257.92 669.94 257.49C668.79 257.05 667.66 256.67 666.54 256.33C665.62 256.02 664.74 255.71 663.92 255.42C663.10 255.13 662.39 254.77 661.78 254.35C661.18 253.93 660.70 253.42 660.34 252.82C659.99 252.22 659.81 251.46 659.81 250.57C659.81 249.64 660.00 248.84 660.39 248.17C660.78 247.51 661.28 246.95 661.90 246.50C662.52 246.05 663.21 245.73 663.97 245.53C664.72 245.33 665.48 245.22 666.22 245.22C667.61 245.22 668.87 245.51 669.98 246.08C671.10 246.66 671.98 247.39 672.63 248.29L675.88 245.13Z"/><path d="M192.22 183.04C212.91 183.05 211.14 183.25 229.87 183.28C231.83 183.28 233.08 181.18 232.10 179.48C200.27 124.14 160.12 55.64 128.86 1.26C128.41 0.48 127.58 0.00 126.67 0.00L118.01 0.00C117.13 0.00 116.32 0.45 115.86 1.19C105.19 18.32 27.92 138.17 1.15 177.46C0.00 179.15 1.20 181.41 3.24 181.42C14.57 181.46 27.59 181.70 35.99 181.71C36.94 181.71 37.81 181.18 38.24 180.34C42.95 171.22 57.98 141.73 61.19 135.45C61.57 134.70 62.29 134.19 63.11 134.08L135.19 124.51C137.03 124.27 137.70 122.17 136.73 120.89C136.30 120.32 135.98 119.67 136.04 118.96L136.09 118.18C136.20 116.73 135.06 115.49 133.61 115.46L72.55 114.32C70.75 114.29 69.55 112.45 70.26 110.79C75.71 98.08 94.69 53.88 101.62 38.56C102.47 36.68 105.09 36.54 106.12 38.33C129.66 79.03 167.43 142.57 190.01 181.78C190.47 182.57 191.31 183.04 192.22 183.04Z"/><path d="M484.03 25.00H519.35V183.03H484.03ZZ"/><path d="M813.39 26.87H848.70V184.90H813.39ZZ"/><path d="M442.00 25.19L403.79 25.19L347.17 148.03L348.07 149.82C324.01 108.52 295.08 65.50 271.78 24.60L230.42 24.60C262.99 81.85 293.57 127.40 325.81 184.06L337.41 184.06C345.43 170.77 442.00 25.19 442.00 25.19Z"/><path d="M771.92 25.19L733.71 25.19L677.09 148.03L677.99 149.82C653.93 108.52 625.00 65.50 601.70 24.60L560.34 24.60C592.92 81.85 623.49 127.40 655.73 184.06L667.33 184.06C675.35 170.77 771.92 25.19 771.92 25.19Z"/></svg>
+    <h2>מה עכשיו</h2>
+    <ol><li>בוחרים שם</li><li>מאשרים מטרות ומסר</li><li>קובעים סיור ראשון במפעל</li></ol>
+  </div>
+</section>
+
+<footer><span>אביבי מבפנים · תוכנית לחשבון העובדים</span><span>דצמבר 2026</span></footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.parentElement.querySelectorAll(':scope > .rv').length>1?[...el.parentElement.children].indexOf(el)*70:0)+'ms';io.observe(el)});
+</script>
+</body>
+</html>
