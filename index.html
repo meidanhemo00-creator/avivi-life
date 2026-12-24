@@ -320,6 +320,8 @@ footer{background:var(--black);color:#9C948C;border-top:1px solid #263030}
 .tpls img{width:100%;aspect-ratio:9/16;display:block;object-fit:cover}
 .tpls figcaption{font-size:.8em;color:var(--soft);margin-top:8px}
 @media (max-width:900px){.tpls{display:flex;overflow-x:auto;gap:10px;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad)}.tpls figure{flex:0 0 46%;scroll-snap-align:start}}
+.tpls{grid-template-columns:repeat(3,1fr);max-width:700px}
+@media (max-width:900px){.tpls{max-width:none}.tpls figure{flex:0 0 46%}}
 </style>
 </head>
 <body>
@@ -477,8 +479,6 @@ footer{background:var(--black);color:#9C948C;border-top:1px solid #263030}
       <figure><img src="feed/out/story-1.jpg" alt="תבנית סטורי: דרושים" loading="lazy"><figcaption>דרושים</figcaption></figure>
       <figure><img src="feed/out/story-2.jpg" alt="תבנית סטורי: האפי האוור" loading="lazy"><figcaption>האפי האוור</figcaption></figure>
       <figure><img src="feed/out/story-3.jpg" alt="תבנית סטורי: פנים חדשות" loading="lazy"><figcaption>חדש אצלנו</figcaption></figure>
-      <figure><img src="feed/out/story-4.jpg" alt="תבנית סטורי: יום הולדת" loading="lazy"><figcaption>יום הולדת</figcaption></figure>
-      <figure><img src="feed/out/story-5.jpg" alt="תבנית סטורי: ותק" loading="lazy"><figcaption>ותק</figcaption></figure>
     </div>
   </div>
 </section>
